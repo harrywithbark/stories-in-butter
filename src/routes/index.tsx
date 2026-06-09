@@ -1,29 +1,48 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useSearch } from "@tanstack/react-router";
+import { Hero } from "@/components/sections/Hero";
+import { TrustBar } from "@/components/sections/TrustBar";
+import { Occasions } from "@/components/sections/Occasions";
+import { SignatureMarquee } from "@/components/sections/SignatureMarquee";
+import { WhyPillars } from "@/components/sections/WhyPillars";
+import { FlavourPalette } from "@/components/sections/FlavourPalette";
+import { HowItWorks } from "@/components/sections/HowItWorks";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { SocialFeed } from "@/components/sections/SocialFeed";
+import { InquiryForm } from "@/components/sections/InquiryForm";
+
+type IndexSearch = { ref?: string };
 
 export const Route = createFileRoute("/")({
+  validateSearch: (s: Record<string, unknown>): IndexSearch => ({
+    ref: typeof s.ref === "string" ? s.ref : undefined,
+  }),
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Sprinkle Stories by Saanjh — Custom Cakes, Surrey BC" },
+      {
+        name: "description",
+        content:
+          "Boutique custom cakes baked in Surrey, BC — birthdays, baby showers, bridal & desi celebrations. Eggless options. Order via WhatsApp.",
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const { ref } = useSearch({ from: "/" });
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Hero />
+      <TrustBar />
+      <Occasions />
+      <SignatureMarquee />
+      <WhyPillars />
+      <FlavourPalette />
+      <HowItWorks />
+      <Testimonials />
+      <SocialFeed />
+      <InquiryForm initialRef={ref} />
+    </>
   );
 }
