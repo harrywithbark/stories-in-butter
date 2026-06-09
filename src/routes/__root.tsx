@@ -91,6 +91,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Sprinkle Stories by Saanjh — Custom Cakes in Surrey, BC" },
+      { name: "description", content: "This application is a luxury custom cake bakery website focused on WhatsApp-first conversions." },
+      { property: "og:description", content: "This application is a luxury custom cake bakery website focused on WhatsApp-first conversions." },
+      { name: "twitter:description", content: "This application is a luxury custom cake bakery website focused on WhatsApp-first conversions." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/9ZgCQVAxYNXAMahfZ8JYNgC8InR2/social-images/social-1781024965173-Screenshot_2026-06-08_100609.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/9ZgCQVAxYNXAMahfZ8JYNgC8InR2/social-images/social-1781024965173-Screenshot_2026-06-08_100609.webp" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
